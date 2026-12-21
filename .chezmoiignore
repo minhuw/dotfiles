@@ -2,6 +2,7 @@
 # keep these explicit so a future README or junk file cannot land in $HOME.
 README.md
 Brewfile
+bootstrap
 .DS_Store
 .claude
 **/.DS_Store
