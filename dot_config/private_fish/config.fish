@@ -21,9 +21,11 @@ if status is-interactive
         atuin init fish | source
     end
 
-    if test (uname) = Darwin
-        command -q bat; and alias cat bat
-        command -q eza; and alias ls eza
-        command -q rg; and alias grep rg
+    if command -q bat
+        alias cat bat
+    else if command -q batcat
+        alias cat batcat
     end
+    command -q eza; and alias ls eza
+    command -q rg; and alias grep rg
 end
