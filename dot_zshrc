@@ -1,5 +1,9 @@
 # Interactive zsh is only a fallback. Login shell is fish, but some
 # apps (Ghostty launched before chsh, Orca) still start /bin/zsh.
-if [[ -o interactive && -x /opt/homebrew/bin/fish ]]; then
-  exec /opt/homebrew/bin/fish
+if [[ -o interactive ]]; then
+  if [[ -x /opt/homebrew/bin/fish ]]; then
+    exec /opt/homebrew/bin/fish
+  elif command -v fish >/dev/null 2>&1; then
+    exec "$(command -v fish)"
+  fi
 fi

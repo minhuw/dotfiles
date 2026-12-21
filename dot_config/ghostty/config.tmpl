@@ -1,6 +1,10 @@
 font-size = 12.5
 theme = Catppuccin Latte
 font-family = Google Sans Code
-command = /opt/homebrew/bin/fish
+{{- with lookPath "fish" }}
+command = {{ . }}
+{{- end }}
+{{- if eq .chezmoi.os "darwin" }}
+macos-option-as-alt = true
 keybind = global:cmd+grave_accent=toggle_quick_terminal
-
+{{- end }}
