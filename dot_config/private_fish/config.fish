@@ -10,10 +10,6 @@ if test -d $HOME/.antigravity/antigravity/bin
     fish_add_path -g $HOME/.antigravity/antigravity/bin
 end
 
-if test -d $HOME/.atrium/bin
-    fish_add_path -g $HOME/.atrium/bin
-end
-
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 
