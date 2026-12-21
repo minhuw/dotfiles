@@ -7,9 +7,7 @@ email = {{ .email | quote }}
 [ui]
 editor = "nvim"
 diff-formatter = ":git"
-{{- if lookPath "delta" }}
-pager = "delta"
-{{- end }}
+pager = ["sh", "-c", "if command -v delta >/dev/null 2>&1; then exec delta; elif command -v less >/dev/null 2>&1; then exec less -FRX; else exec cat; fi"]
 
 [revset-aliases]
 "immutable_heads()" = "builtin_immutable_heads() | none()"

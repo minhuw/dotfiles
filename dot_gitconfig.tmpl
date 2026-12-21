@@ -6,16 +6,14 @@
 [core]
 	excludesfile = ~/.gitignore
 	editor = nvim
-{{- if lookPath "delta" }}
-	pager = delta
+	pager = if command -v delta >/dev/null 2>&1; then exec delta; elif command -v less >/dev/null 2>&1; then exec less; else exec cat; fi
 [interactive]
-	diffFilter = delta --color-only
+	diffFilter = if command -v delta >/dev/null 2>&1; then exec delta --color-only; else exec cat; fi
 [delta]
 	navigate = true
 	light = true
 	line-numbers = true
 	syntax-theme = Catppuccin Latte
-{{- end }}
 [fetch]
 	prune = true
 [pull]
@@ -26,11 +24,9 @@
 	conflictStyle = zdiff3
 [rerere]
 	enabled = true
-{{- if lookPath "gh" }}
 [credential "https://github.com"]
 	helper =
-	helper = !{{ lookPath "gh" }} auth git-credential
+	helper = "!f() { if command -v gh >/dev/null 2>&1; then exec gh auth git-credential \"$@\"; fi; }; f"
 [credential "https://gist.github.com"]
 	helper =
-	helper = !{{ lookPath "gh" }} auth git-credential
-{{- end }}
+	helper = "!f() { if command -v gh >/dev/null 2>&1; then exec gh auth git-credential \"$@\"; fi; }; f"
