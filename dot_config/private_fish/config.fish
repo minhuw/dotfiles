@@ -20,6 +20,9 @@ if status is-interactive
     if command -q atuin
         atuin init fish | source
     end
+    if command -q zoxide
+        zoxide init fish | source
+    end
 
     if command -q bat
         alias cat bat
@@ -28,4 +31,10 @@ if status is-interactive
     end
     command -q eza; and alias ls eza
     command -q rg; and alias grep rg
+    if command -q fd
+        alias find fd
+    else if command -q fdfind
+        alias fd fdfind
+        alias find fdfind
+    end
 end
