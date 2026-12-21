@@ -5,3 +5,6 @@ Brewfile
 .DS_Store
 .claude
 **/.DS_Store
+{{- if ne .chezmoi.os "linux" }}
+.config/mise
+{{- end }}

@@ -1,0 +1,25 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+set -eu
+
+# Re-run when the tracked mise manifest changes:
+# mise config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+
+export PATH="$HOME/.local/bin:$PATH"
+
+if ! command -v mise >/dev/null 2>&1; then
+  if ! command -v curl >/dev/null 2>&1; then
+    echo "skip: curl is not installed; not bootstrapping mise"
+    exit 0
+  fi
+  if ! curl -fsSL https://mise.run | sh; then
+    echo "warning: mise bootstrap failed; continuing chezmoi apply" >&2
+    exit 0
+  fi
+fi
+
+if ! mise install --yes; then
+  echo "warning: mise install failed; continuing chezmoi apply" >&2
+  exit 0
+fi
+{{- end }}

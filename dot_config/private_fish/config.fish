@@ -6,6 +6,14 @@ end
 
 fish_add_path -g $HOME/.local/bin
 
+if command -q mise
+    if status is-interactive
+        mise activate fish | source
+    else
+        mise activate fish --shims | source
+    end
+end
+
 if test -d $HOME/.antigravity/antigravity/bin
     fish_add_path -g $HOME/.antigravity/antigravity/bin
 end
