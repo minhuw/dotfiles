@@ -6,6 +6,16 @@
 [core]
 	excludesfile = ~/.gitignore
 	editor = nvim
+{{- if lookPath "delta" }}
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	light = true
+	line-numbers = true
+	syntax-theme = Catppuccin Latte
+{{- end }}
 [fetch]
 	prune = true
 [pull]
