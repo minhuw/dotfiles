@@ -1,11 +1,21 @@
 [user]
 	name = minhuw
-	email = wangmh15@gmail.com
+	email = {{ .email }}
+[init]
+	defaultBranch = main
 [core]
 	excludesfile = ~/.gitignore
 	editor = nvim
+[fetch]
+	prune = true
 [pull]
 	rebase = true
+[diff]
+	algorithm = histogram
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
 {{- if lookPath "gh" }}
 [credential "https://github.com"]
 	helper =

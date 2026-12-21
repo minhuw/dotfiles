@@ -2,7 +2,11 @@
 
 [user]
 name = "minhuw"
-email = "wangmh15@gmail.com"
+email = {{ .email | quote }}
+
+[ui]
+editor = "nvim"
+diff-formatter = ":git"
 
 [revset-aliases]
 "immutable_heads()" = "builtin_immutable_heads() | none()"
