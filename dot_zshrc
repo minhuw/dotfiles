@@ -3,6 +3,8 @@
 if [[ -o interactive ]]; then
   if [[ -x /opt/homebrew/bin/fish ]]; then
     exec /opt/homebrew/bin/fish
+  elif [[ -x "$HOME/.local/bin/fish" ]]; then
+    exec "$HOME/.local/bin/fish"
   elif command -v fish >/dev/null 2>&1; then
     exec "$(command -v fish)"
   fi

@@ -1,10 +1,22 @@
+if status is-interactive; and not set -q _FISH_REEXEC
+    set -l _fish_ver (string split . -- $FISH_VERSION)
+    if test "$_fish_ver[1]" -lt 4; and test -x "$HOME/.local/bin/fish"
+        set -lx _FISH_REEXEC 1
+        if status is-login
+            exec "$HOME/.local/bin/fish" -l
+        else
+            exec "$HOME/.local/bin/fish"
+        end
+    end
+end
+
 if test -x /opt/homebrew/bin/brew
     eval (/opt/homebrew/bin/brew shellenv)
 else if test -x /usr/local/bin/brew
     eval (/usr/local/bin/brew shellenv)
 end
 
-fish_add_path -g $HOME/.local/bin
+fish_add_path -gm $HOME/.local/bin
 
 if command -q mise
     if status is-interactive
