@@ -4,6 +4,8 @@ set -eu
 # Re-run when the tracked Fish plugin manifest changes:
 # fish_plugins hash: {{ include "dot_config/private_fish/fish_plugins" | sha256sum }}
 
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
 if ! command -v fish >/dev/null 2>&1; then
   echo "skip: fish is not installed; not installing Fisher plugins"
   exit 0

@@ -34,7 +34,7 @@ install_system_packages() {
   fi
 
   need_pkg=0
-  for cmd in curl git fish unzip xz; do
+  for cmd in curl git unzip xz; do
     if ! command -v "$cmd" >/dev/null 2>&1; then
       need_pkg=1
       break
@@ -52,7 +52,7 @@ install_system_packages() {
     if sudo -n true 2>/dev/null || [ -t 0 ]; then
       SUDO="sudo"
     else
-      warn "sudo requires a password and stdin is not interactive; skipping system packages (git/fish/unzip/xz)"
+      warn "sudo requires a password and stdin is not interactive; skipping system packages (git/unzip/xz)"
       return 0
     fi
   else
@@ -61,24 +61,24 @@ install_system_packages() {
   fi
 
   if command -v apt-get >/dev/null 2>&1; then
-    log "Installing base packages via apt-get (ca-certificates, curl, git, fish, unzip, xz-utils)..."
+    log "Installing base packages via apt-get (ca-certificates, curl, git, unzip, xz-utils)..."
     if ! $SUDO env DEBIAN_FRONTEND=noninteractive apt-get update -qq ||
-       ! $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ca-certificates curl git fish unzip xz-utils; then
+       ! $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ca-certificates curl git unzip xz-utils; then
       warn "apt-get install failed; continuing with user-space setup"
     fi
   elif command -v dnf >/dev/null 2>&1; then
-    log "Installing base packages via dnf (ca-certificates, curl, git, fish, unzip, xz)..."
-    if ! $SUDO dnf install -y ca-certificates curl git fish unzip xz; then
+    log "Installing base packages via dnf (ca-certificates, curl, git, unzip, xz)..."
+    if ! $SUDO dnf install -y ca-certificates curl git unzip xz; then
       warn "dnf install failed; continuing with user-space setup"
     fi
   elif command -v pacman >/dev/null 2>&1; then
-    log "Installing base packages via pacman (ca-certificates, curl, git, fish, unzip, xz)..."
-    if ! $SUDO pacman -Sy --noconfirm --needed ca-certificates curl git fish unzip xz; then
+    log "Installing base packages via pacman (ca-certificates, curl, git, unzip, xz)..."
+    if ! $SUDO pacman -Sy --noconfirm --needed ca-certificates curl git unzip xz; then
       warn "pacman install failed; continuing with user-space setup"
     fi
   elif command -v apk >/dev/null 2>&1; then
-    log "Installing base packages via apk (ca-certificates, curl, git, fish, unzip, xz)..."
-    if ! $SUDO apk add --no-cache ca-certificates curl git fish unzip xz; then
+    log "Installing base packages via apk (ca-certificates, curl, git, unzip, xz)..."
+    if ! $SUDO apk add --no-cache ca-certificates curl git unzip xz; then
       warn "apk add failed; continuing with user-space setup"
     fi
   else
@@ -112,7 +112,11 @@ if command -v fish >/dev/null 2>&1; then
   fish_path="$(command -v fish)"
   printf '  Start fish now:       exec %s\n' "$fish_path"
   if [ "${SHELL:-}" != "$fish_path" ]; then
-    printf '  Set as default shell: chsh -s %s\n' "$fish_path"
+    if [ -r /etc/shells ] && grep -qx "$fish_path" /etc/shells; then
+      printf '  Set as default shell: chsh -s %s\n' "$fish_path"
+    else
+      printf '  Set as default shell: echo %s | sudo tee -a /etc/shells && chsh -s %s\n' "$fish_path" "$fish_path"
+    fi
   fi
 else
   printf '  Tools installed under %s and %s\n' "$HOME/.local/bin" "$HOME/.local/share/mise/shims"

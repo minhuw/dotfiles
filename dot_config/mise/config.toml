@@ -1,4 +1,5 @@
 [tools]
+"aqua:fish-shell/fish-shell" = "latest"
 node = "lts"
 starship = "latest"
 atuin = "latest"

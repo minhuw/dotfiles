@@ -22,4 +22,16 @@ if ! mise install --yes; then
   echo "warning: mise install failed; continuing chezmoi apply" >&2
   exit 0
 fi
+
+# Expose mise's Fish 4 binary directly in ~/.local/bin/fish so interactive login
+# shells (bash ~/.profile, zsh, Ghostty) pick up Fish 4 without shim overhead
+# and shadow any older distro /usr/bin/fish.
+fish_latest="$HOME/.local/share/mise/installs/aqua-fish-shell-fish-shell/latest/fish"
+if [ -x "$fish_latest" ]; then
+  mkdir -p "$HOME/.local/bin"
+  ln -sf "$fish_latest" "$HOME/.local/bin/fish"
+elif fish_bin="$(mise which fish 2>/dev/null)" && [ -x "$fish_bin" ]; then
+  mkdir -p "$HOME/.local/bin"
+  ln -sf "$fish_bin" "$HOME/.local/bin/fish"
+fi
 {{- end }}
