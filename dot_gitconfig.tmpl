@@ -1,6 +1,6 @@
 [user]
 	name = minhuw
-	email = {{ .email }}
+	email = {{ get . "email" | default "wangmh15@gmail.com" }}
 [init]
 	defaultBranch = main
 [core]

@@ -101,7 +101,7 @@ fi
 
 if [ -d "$HOME/.local/share/chezmoi/.git" ]; then
   log "Updating existing chezmoi dotfiles..."
-  chezmoi update --apply
+  chezmoi update --init --apply
 else
   log "Initializing chezmoi dotfiles ($DOTFILES_REPO)..."
   chezmoi init --apply "$DOTFILES_REPO"

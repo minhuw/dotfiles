@@ -2,7 +2,7 @@
 
 [user]
 name = "minhuw"
-email = {{ .email | quote }}
+email = {{ get . "email" | default "wangmh15@gmail.com" | quote }}
 
 [ui]
 editor = "nvim"
