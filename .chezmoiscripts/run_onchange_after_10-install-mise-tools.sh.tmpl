@@ -18,9 +18,9 @@ if ! command -v mise >/dev/null 2>&1; then
   fi
 fi
 
-if ! mise install --yes; then
-  echo "warning: mise install failed; continuing chezmoi apply" >&2
-  exit 0
+# Install Fish 4 first so a failure or rate limit in another tool cannot block it.
+if ! mise install --yes aqua:fish-shell/fish-shell; then
+  echo "warning: mise fish install failed; continuing chezmoi apply" >&2
 fi
 
 # Expose mise's Fish 4 binary directly in ~/.local/bin/fish so interactive login
@@ -33,5 +33,9 @@ if [ -x "$fish_latest" ]; then
 elif fish_bin="$(mise which fish 2>/dev/null)" && [ -x "$fish_bin" ]; then
   mkdir -p "$HOME/.local/bin"
   ln -sf "$fish_bin" "$HOME/.local/bin/fish"
+fi
+
+if ! mise install --yes; then
+  echo "warning: some mise tools failed to install; continuing chezmoi apply" >&2
 fi
 {{- end }}
